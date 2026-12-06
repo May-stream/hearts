@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neve intensa transparente — 1350 × 700</title>
+<style>
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent !important;
+    overflow: hidden;
+  }
+  #snow-canvas {
+    display: block;
+    width: 1350px;
+    height: 700px;
+    max-width: 100vw;
+    max-height: 100vh;
+    background: transparent !important;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="snow-canvas" width="1350" height="700"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+  const BASE_W = 1350, BASE_H = 700;
+  const FLAKE_COUNT = 650; // Neve muito abundante
+  let w = BASE_W, h = BASE_H, flakes = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    w = rect.width || BASE_W;
+    h = rect.height || BASE_H;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function makeFlake(initial = false) {
+    const depth = Math.random();
+    return {
+      x: Math.random() * w,
+      y: initial ? Math.random() * h : -8 - Math.random() * 35,
+      r: 0.7 + Math.pow(depth, 1.6) * 3.4,
+      vy: 1.0 + depth * 4.0,
+      vx: (Math.random() - 0.5) * 1.5,
+      sway: 0.35 + Math.random() * 1.7,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.48 + Math.random() * 0.5,
+      blur: depth > 0.72 ? 1.5 : 0
+    };
+  }
+
+  function resetFlakes() {
+    flakes = Array.from({length: FLAKE_COUNT}, () => makeFlake(true));
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+
+    for (const f of flakes) {
+      f.phase += 0.018 + f.vy * 0.002;
+      f.x += f.vx + Math.sin(f.phase) * f.sway * 0.42;
+      f.y += f.vy;
+
+      if (f.y > h + 12) {
+        f.y = -10 - Math.random() * 30;
+        f.x = Math.random() * w;
+      }
+      if (f.x < -12) f.x = w + 12;
+      if (f.x > w + 12) f.x = -12;
+
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
+      ctx.shadowColor = 'rgba(255,255,255,0.9)';
+      ctx.shadowBlur = f.blur ? 5 : 2;
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(animate);
+  }
+
+  resize();
+  resetFlakes();
+  animate();
+
+  window.addEventListener('resize', () => {
+    resize();
+    resetFlakes();
+  }, {passive: true});
+})();
+</script>
+</body>
+</html>
