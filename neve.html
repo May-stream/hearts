@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neve intensa transparente — 1350 × 700</title>
+<title>Neve intensa transparente — 1550 × 800</title>
 <style>
   html, body {
     margin: 0;
@@ -14,8 +14,8 @@
   }
   #snow-canvas {
     display: block;
-    width: 1350px;
-    height: 700px;
+    width: 1550px;
+    height: 800px;
     max-width: 100vw;
     max-height: 100vh;
     background: transparent !important;
@@ -24,13 +24,13 @@
 </style>
 </head>
 <body>
-<canvas id="snow-canvas" width="1350" height="700"></canvas>
+<canvas id="snow-canvas" width="1550" height="800"></canvas>
 <script>
 (() => {
   const canvas = document.getElementById('snow-canvas');
   const ctx = canvas.getContext('2d');
-  const BASE_W = 1350, BASE_H = 700;
-  const FLAKE_COUNT = 650; // Neve muito abundante
+  const BASE_W = 1550, BASE_H = 800;
+  const FLAKE_COUNT = 850; // Neve muito abundante
   let w = BASE_W, h = BASE_H, flakes = [];
 
   function resize() {
