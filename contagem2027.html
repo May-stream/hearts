@@ -7,14 +7,14 @@
 html,body{margin:0;padding:0;background:transparent}
 *{box-sizing:border-box}
   .banner{
-    position:relative;width:1430px;height:820px;overflow:hidden;border-radius:28px;
+    position:relative;width:1303px;height:608px;overflow:hidden;border-radius:28px;
     background:transparent;
     border:none;
     box-shadow:none;
     font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#fff;
   }
-  .banner canvas{position:absolute;inset:0;width:1430px;height:820px}
-  .b-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;height:820px;padding:30px 28px;text-align:center}
+  .banner canvas{position:absolute;inset:0;width:1303px;height:608px}
+  .b-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;height:608px;padding:30px 28px;text-align:center}
   .b-block{display:flex;flex-direction:column;align-items:center;gap:5px}
   .b-kicker{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#ffd75e;text-shadow:0 2px 10px rgba(0,0,0,.6)}
   .b-year{
@@ -59,7 +59,7 @@ html,body{margin:0;padding:0;background:transparent}
 </head>
 <body>
 <div class="banner" id="banner">
-  <canvas id="b-fw" width="1430" height="820"></canvas>
+  <canvas id="b-fw" width="1303" height="608"></canvas>
   <div class="b-inner">
   <div class="b-block">
     <div class="b-kicker">Contagem para</div>
@@ -85,7 +85,6 @@ html,body{margin:0;padding:0;background:transparent}
   var pad = function(n){ return (n < 10 ? "0" : "") + n; };
   var dateFmt = new Intl.DateTimeFormat("pt-PT", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
 
-  
   var brandExpected = String.fromCharCode(169, 32, 77, 65, 89, 83, 84, 82, 69, 65, 77);
   var blocked = false, failCount = 0, lockMsg = "";
   var tickTimer = null, frameTimer = null, launchTimer = null, launchTimeouts = [];
@@ -130,7 +129,7 @@ html,body{margin:0;padding:0;background:transparent}
     if (r.left < br.left - 6 || r.right > br.right + 6 || r.top < br.top - 6 || r.bottom > br.bottom + 6) return false;
     return true;
   }
-  
+
   setInterval(function(){
     if (blocked) { showLock(); return; }
     if (brandOk()) { failCount = 0; return; }
@@ -169,9 +168,9 @@ html,body{margin:0;padding:0;background:transparent}
   tick();
   tickTimer = setInterval(tick, 250);
 
-
+ 
   var canvas = el("b-fw"), ctx = canvas.getContext("2d");
-  var W = 1430, H = 820, stars = [], parts = [], rockets = [], confetti = [];
+  var W = 1303, H = 608, stars = [], parts = [], rockets = [], confetti = [];
   var colors = ["#ffd75e", "#5ee7ff", "#ff2e9a", "#7c4dff", "#3dff8e", "#ff8a3d"];
   for (var i = 0; i < 200; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.4 + .6, a: Math.random() * .6 + .25, phase: Math.random() * 6.2832, tw: .09 + Math.random() * .14 });
   for (var j = 0; j < 220; j++) confetti.push({
@@ -288,10 +287,11 @@ html,body{margin:0;padding:0;background:transparent}
     ctx.globalAlpha = 1;
     drawConfetti(true);
   }
-  
+ 
   frame();
   frameTimer = setInterval(frame, 33);
 })();
 </script>
 </body>
 </html>
+
